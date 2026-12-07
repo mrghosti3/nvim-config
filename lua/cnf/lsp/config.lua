@@ -7,7 +7,7 @@ require("mason-lspconfig").setup({
     "lua_ls",
     "bashls",
     "rust_analyzer",
-    "taplo",
+    "tombi",
     "clangd",
     "marksman",
     "jdtls",
