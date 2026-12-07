@@ -191,6 +191,7 @@ return {
             {
                 'L3MON4D3/LuaSnip',
                 lazy = true,
+                tag = 'v2.5.0',
                 dependencies = 'rafamadriz/friendly-snippets', -- a bunch of snippets to use
                 build = 'make install_jsregexp',
                 config = function() require('cnf.snips') end
@@ -233,10 +234,6 @@ return {
                         'MasonUninstallAll',
                         'MasonLog',
                     },
-                },
-                {
-                    'neovim/nvim-lspconfig', -- lua integration with native LSP
-                    version = '^2'
                 }
             },
             'hrsh7th/cmp-nvim-lsp',
