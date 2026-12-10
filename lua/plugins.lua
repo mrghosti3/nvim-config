@@ -222,23 +222,27 @@ return {
         version = '^2',
         dependencies = {
             {
-                {
-                    'mason-org/mason.nvim', -- enables LSP
-                    lazy = true,
-                    version = '^2',
-                    cmd = {
-                        'Mason',
-                        'MasonUpdate',
-                        'MasonInstall',
-                        'MasonUninstall',
-                        'MasonUninstallAll',
-                        'MasonLog',
-                    },
-                }
+                'mason-org/mason.nvim', -- LSP manager
+                opts = {},
+                version = '^2',
+                cmd = {
+                    'Mason',
+                    'MasonUpdate',
+                    'MasonInstall',
+                    'MasonUninstall',
+                    'MasonUninstallAll',
+                    'MasonLog',
+                },
+            },
+            {
+                'neovim/nvim-lspconfig', -- lua integration with native LSP
+                version = '^2'
             },
             'hrsh7th/cmp-nvim-lsp',
         },
-        config = function() require('cnf.lsp.config') end
+        config = function()
+            require('cnf.lsp.config')
+        end
     },
     {
         'nvimtools/none-ls.nvim',
