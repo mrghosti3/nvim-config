@@ -107,17 +107,18 @@ return {
                 local ts_utils = require('ts_context_commentstring.utils')
                 local calculate_commentstring = require('ts_context_commentstring.internal').calculate_commentstring
 
-                local location = nil
-                if ctx.ctype == utils.ctype.block then
-                  location = ts_utils.get_cursor_location()
+                local comment_str_opts = {
+                    key = ctx.ctype == utils.ctype.linewise and "__default" or "__multiline",
+                    location = nil,
+                }
+
+                if ctx.ctype == utils.ctype.blockwise then
+                    comment_str_opts.location = ts_utils.get_cursor_location()
                 elseif ctx.cmotion == utils.cmotion.v or ctx.cmotion == utils.cmotion.V then
-                  location = ts_utils.get_visual_start_location()
+                    comment_str_opts.location = ts_utils.get_visual_start_location()
                 end
 
-                return calculate_commentstring {
-                  key = ctx.ctype == utils.ctype.line and "__default" or "__multiline",
-                  location = location,
-                }
+                return calculate_commentstring(comment_str_opts)
             end
         },
 
