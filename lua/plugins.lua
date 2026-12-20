@@ -173,10 +173,42 @@ return {
         lazy = true,
         cmd = { 'Trouble' },
         keys = {
-            { '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', },
-            { '<leader>xd', '<cmd>Trouble doc_diagnostics toggle<cr>', },
-            { '<leader>xw', '<cmd>Trouble todo toggle<cr>', },
-            { '<leader>xc', '<cmd>Trouble close toggle<cr>', },
+            {
+                '<leader>xx',
+                '<cmd>Trouble diagnostics toggle<cr>',
+                desc = 'trouble.nvim toggle project diag'
+            },
+            {
+                '<leader>xd',
+                '<cmd>Trouble doc_diagnostics toggle<cr>',
+                desc = 'trouble.nvim toggle doc diag'
+            },
+            {
+                '<leader>xw',
+                '<cmd>Trouble todo toggle<cr>',
+                desc = 'trouble.nvim toggle todo'
+            },
+            {
+                '<leader>xc',
+                '<cmd>Trouble close toggle<cr>',
+                desc = 'trouble.nvim close'
+            },
+            {
+                '<leader>xf',
+                function()
+                    local trouble = require('trouble')
+
+                    if not trouble.is_open() then
+                        vim.notify("trouble.nvim buf not opened!", vim.log.levels.WARN)
+                        return
+                    end
+
+                    trouble.focus()
+                end,
+                desc = 'Trouble focus',
+                silent = true,
+                noremap = true
+            }
         },
         dependencies = {
             'nvim-lua/plenary.nvim',
